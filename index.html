@@ -14,6 +14,8 @@ section{margin:30px 0;padding:34px 26px;border:1px solid #a34a6950;border-radius
 .secret{display:block;margin:25px auto 0;border:1px solid #ffb5c9;background:#ffb5c9;color:#3a0d20;border-radius:999px;padding:15px 25px;font-size:15px;cursor:pointer;font-weight:bold;box-shadow:0 6px 25px #ff8eac44}.secret:active{transform:scale(.97)}#secretText{display:none;text-align:center;color:#ffdce6;font-size:21px;line-height:1.7;margin-top:22px}
 footer{text-align:center;color:#b78395;font:12px Arial,sans-serif;padding:35px 0 10px}
 @keyframes pulse{50%{transform:scale(1.13)}}@media(max-width:520px){main{padding:14px 13px 45px}.hero{min-height:83vh}section{padding:27px 18px;margin:20px 0}.copy{font-size:16px}.letter{font-size:17px}.counter{gap:6px}.unit{padding:13px 2px}.memory{grid-template-columns:1fr 1fr}.memory div{padding:14px 9px;min-height:125px}}
+
+.quiz{max-width:620px;margin:0 auto;text-align:center}.quiz-question{font-size:20px;line-height:1.55;color:#ffe4eb;margin:0 0 22px}.quiz-options{display:grid;gap:11px}.quiz-option{width:100%;border:1px solid #b65b79;background:#32101f;color:#ffe8ee;border-radius:15px;padding:15px 18px;font:16px Arial,sans-serif;text-align:left;cursor:pointer;transition:.18s}.quiz-option:hover{background:#572039;border-color:#ffb5c9}.quiz-option:disabled{cursor:default;opacity:.82}.quiz-option.correct{background:#24533b;border-color:#83d6a5}.quiz-option.wrong{background:#642338;border-color:#ff8da9}.quiz-result{min-height:54px;margin-top:18px;font-size:16px;line-height:1.6;color:#ffd2df}.quiz-again{display:none;margin:12px auto 0;border:1px solid #ffb5c9;background:#ffb5c9;color:#3a0d20;border-radius:999px;padding:12px 22px;font-weight:bold}
 </style>
 </head>
 <body><main>
@@ -22,8 +24,25 @@ footer{text-align:center;color:#b78395;font:12px Arial,sans-serif;padding:35px 0
 <section><h2>За что я тебя люблю</h2><div class="memory"><div><b>Твоя улыбка</b><span>Она делает даже обычный день особенным.</span></div><div><b>Твои глаза</b><span>В них хочется смотреть бесконечно.</span></div><div><b>Твой характер</b><span>Ты — это ты, и именно такая ты мне нужна.</span></div><div><b>Наши моменты</b><span>Даже самые простые становятся воспоминаниями.</span></div></div></section>
 <section><h2>Несколько важных слов</h2><div class="letter">Лилияна, моя любимая маленькая принцесска!<br><br>Я не всегда могу подобрать правильные слова, чтобы объяснить, насколько ты важна для меня. Но я хочу, чтобы ты знала: я очень ценю тебя, наши разговоры, наши встречи, твой смех и каждую минуту, которую мы проводим вместе.<br><br>Спасибо, что ты есть в моей жизни. Я хочу продолжать создавать с тобой воспоминания, радовать тебя, поддерживать и делать всё, чтобы ты улыбалась. Пусть впереди у нас будет ещё очень много счастливых дней.<br><br>Я тебя очень сильно люблю. ❤️<div class="signature">Твой любимый ♥</div></div></section>
 <section><h2>И ещё кое-что…</h2><p class="copy">Нажми на эту кнопочку. Это маленький секрет только для тебя.</p><button class="secret" id="secretBtn">Открыть моё послание ♥</button><div id="secretText">Ты — моё самое любимое совпадение. Я бы снова выбрал тебя. И ещё тысячу раз. ❤️</div></section>
+
+<section id="littleQuiz"><h2>А теперь маленькая викторина 💗</h2><div class="quiz"><p class="quiz-question">Какой первый подарок, кроме шоколадок, я тебе подарил?</p><div class="quiz-options" id="quizOptions"><button class="quiz-option" type="button" data-correct="false">🌷 Цветы</button><button class="quiz-option" type="button" data-correct="false">⭐ Звёзды в Telegram</button><button class="quiz-option" type="button" data-correct="false">🧦 Носки</button><button class="quiz-option" type="button" data-correct="true">💅 Накладные ногти</button></div><div class="quiz-result" id="quizResult" aria-live="polite"></div><button class="quiz-again" id="quizAgain" type="button">Попробовать ещё раз</button></div></section>
 <footer>Сделано с любовью · для Лилияны ♥</footer>
 </main><script>
 const start=new Date('2025-12-28T00:00:00');function tick(){let s=Math.max(0,Math.floor((Date.now()-start.getTime())/1000));document.getElementById('days').textContent=Math.floor(s/86400);document.getElementById('hours').textContent=Math.floor(s%86400/3600);document.getElementById('minutes').textContent=Math.floor(s%3600/60);document.getElementById('seconds').textContent=s%60}tick();setInterval(tick,1000);
+
+const quizOptions=document.getElementById('quizOptions');
+const quizResult=document.getElementById('quizResult');
+const quizAgain=document.getElementById('quizAgain');
+quizOptions.addEventListener('click',e=>{
+ const btn=e.target.closest('.quiz-option');if(!btn||btn.disabled)return;
+ const correct=btn.dataset.correct==='true';
+ [...quizOptions.children].forEach(b=>{b.disabled=true;if(b.dataset.correct==='true')b.classList.add('correct');else if(b===btn)b.classList.add('wrong')});
+ quizResult.textContent=correct?'Правильно! 💗 Это были накладные ногти! Ты всё помнишь ❤️':'Не-а, не угадала 😊 Правильный ответ — накладные ногти 💅';
+ quizAgain.style.display='inline-block';
+});
+quizAgain.addEventListener('click',()=>{
+ [...quizOptions.children].forEach(b=>{b.disabled=false;b.classList.remove('correct','wrong')});
+ quizResult.textContent='';quizAgain.style.display='none';
+});
 document.getElementById('secretBtn').addEventListener('click',()=>{const el=document.getElementById('secretText');el.style.display=el.style.display==='block'?'none':'block';document.getElementById('secretBtn').textContent=el.style.display==='block'?'Спрятать послание ♥':'Открыть моё послание ♥'});
 </script></body></html>
