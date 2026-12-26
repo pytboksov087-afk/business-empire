@@ -37,7 +37,7 @@ quizOptions.addEventListener('click',e=>{
  const btn=e.target.closest('.quiz-option');if(!btn||btn.disabled)return;
  const correct=btn.dataset.correct==='true';
  [...quizOptions.children].forEach(b=>{b.disabled=true;if(b.dataset.correct==='true')b.classList.add('correct');else if(b===btn)b.classList.add('wrong')});
- quizResult.textContent=correct?'Правильно! 💗 Это были накладные ногти! Ты всё помнишь ❤️':'Не-а, не угадала 😊 Правильный ответ — накладные ногти 💅';
+ quizResult.textContent=correct?'Правильно! 💗 Это были накладные ногти! Ты всё помнишь ❤️\\n\\nПодойди к двери.':'Не-а, не угадала 😊 Правильный ответ — накладные ногти 💅';
  quizAgain.style.display='inline-block';
 });
 quizAgain.addEventListener('click',()=>{
